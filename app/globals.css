@@ -1,0 +1,185 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Colors are stored as space-separated RGB channels so Tailwind's
+     `/<alpha>` opacity modifiers work; wrap in rgb() for direct CSS use. */
+  --paper: 246 244 239;
+  --ink: 23 23 28;
+  --surface: 255 255 255;
+  --violet: 90 79 207;
+  --violet-deep: 61 52 139;
+  --violet-soft: 236 233 251;
+  --highlight: 255 225 106;
+  --muted: 116 113 123;
+  --line: 230 226 217;
+
+  --font-display: "Bricolage Grotesque";
+  --font-sans: "Inter";
+  --font-read: "Newsreader";
+  --font-mono: "JetBrains Mono";
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  color: rgb(var(--ink));
+  background: rgb(var(--paper));
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Signature: highlighter swipe ───────────────────────────── */
+.hl {
+  background-image: linear-gradient(
+    104deg,
+    rgba(255, 225, 106, 0) 0%,
+    rgba(255, 225, 106, 0.75) 4%,
+    rgba(255, 225, 106, 0.55) 96%,
+    rgba(255, 225, 106, 0) 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 42%;
+  background-position: 0 78%;
+  padding: 0 0.05em;
+  border-radius: 0.1em;
+}
+
+.hl-strong {
+  background-image: linear-gradient(
+    104deg,
+    rgba(255, 225, 106, 0) 0%,
+    rgba(255, 225, 106, 0.95) 5%,
+    rgba(255, 225, 106, 0.8) 95%,
+    rgba(255, 225, 106, 0) 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 90%;
+  background-position: 0 0;
+  border-radius: 0.18em;
+  padding: 0.05em 0.2em;
+}
+
+/* ── Tutor prose (Newsreader serif, textbook feel) ──────────── */
+.prose-tutor {
+  font-family: var(--font-read), Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: rgb(var(--ink));
+}
+.prose-tutor p {
+  margin: 0 0 0.85em;
+}
+.prose-tutor p:last-child {
+  margin-bottom: 0;
+}
+.prose-tutor strong {
+  font-weight: 600;
+}
+.prose-tutor em {
+  font-style: italic;
+}
+.prose-tutor h1,
+.prose-tutor h2,
+.prose-tutor h3 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 1.1em 0 0.4em;
+  letter-spacing: -0.01em;
+}
+.prose-tutor h1 {
+  font-size: 1.4rem;
+}
+.prose-tutor h2 {
+  font-size: 1.2rem;
+}
+.prose-tutor h3 {
+  font-size: 1.05rem;
+}
+.prose-tutor ul,
+.prose-tutor ol {
+  margin: 0.5em 0 0.85em;
+  padding-left: 1.3em;
+}
+.prose-tutor li {
+  margin: 0.3em 0;
+  padding-left: 0.2em;
+}
+.prose-tutor ul li::marker {
+  color: rgb(var(--violet));
+}
+.prose-tutor ol li::marker {
+  color: rgb(var(--violet));
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+}
+.prose-tutor a {
+  color: rgb(var(--violet-deep));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.prose-tutor code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.875em;
+  background: rgb(var(--violet-soft));
+  color: rgb(var(--violet-deep));
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.prose-tutor blockquote {
+  border-left: 3px solid rgb(var(--highlight));
+  margin: 0.8em 0;
+  padding: 0.1em 0 0.1em 1em;
+  color: rgb(var(--muted));
+  font-style: italic;
+}
+
+/* ── Custom scrollbar ───────────────────────────────────────── */
+.scroll-slim::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+.scroll-slim::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-slim::-webkit-scrollbar-thumb {
+  background: rgba(23, 23, 28, 0.16);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.scroll-slim::-webkit-scrollbar-thumb:hover {
+  background: rgba(23, 23, 28, 0.3);
+  background-clip: padding-box;
+}
+
+/* ── Focus visibility (a11y floor) ──────────────────────────── */
+:focus-visible {
+  outline: 2px solid rgb(var(--violet));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
